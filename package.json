@@ -1,0 +1,42 @@
+{
+  "name": "sdg-map",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Interactive map and reference for the UN Sustainable Development Goals, built on the Sustainable Development Report 2026.",
+  "scripts": {
+    "dev": "next dev",
+    "data": "python3 scripts/data/build.py && node scripts/geo/build-geo.mjs",
+    "build": "next build",
+    "build:static": "STATIC_EXPORT=1 next build && node scripts/check-links.mjs",
+    "start": "next start",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "d3-geo-projection": "^4.0.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "topojson-client": "^3.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/d3-geo": "^3",
+    "@types/geojson": "*",
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/topojson-client": "^3",
+    "@types/topojson-specification": "^1",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "flag-icons": "^7.9.0",
+    "tailwindcss": "^4.3.5",
+    "topojson-simplify": "^3.0.3",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "world-atlas": "^2.0.2"
+  }
+}

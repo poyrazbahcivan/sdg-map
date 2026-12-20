@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+/* Tokens exported from DESIGN.md (designmd export --format css-tailwind), trimmed to what the site uses. */
+@theme static {
+  --color-primary: #2340a0;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #e6eaf6;
+  --color-ink: #15171a;
+  --color-ink-muted: #4a4f57;
+  --color-paper: #fbfbf9;
+  --color-panel: #f1f2ef;
+  --color-rule: #d9dbd6;
+  --color-land-empty: #e4e5e1;
+  --color-focus: #2340a0;
+  --color-index-c1: #dce3f5;
+  --color-index-c2: #a9b9e6;
+  --color-index-c3: #6f88cf;
+  --color-index-c4: #3a57ae;
+  --color-index-c5: #1c2f78;
+  --color-rating-achieved: #1a7f64;
+  --color-rating-challenges: #f0c232;
+  --color-rating-significant: #e8833a;
+  --color-rating-major: #c8402f;
+  --color-rating-na: #bfc2c7;
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-display: 3.5rem;
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-h1: 2.5rem;
+  --text-h1--line-height: 1.08;
+  --text-h1--letter-spacing: -0.025em;
+  --text-title: 2.25rem;
+  --text-title--line-height: 1.05;
+  --text-title--letter-spacing: -0.025em;
+  --text-stat: 1.5rem;
+  --text-stat--line-height: 1;
+  --text-lead: 1.375rem;
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.01em;
+  --text-micro: 0.75rem;
+  --text-micro--line-height: 1.2;
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.25;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.55;
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.5;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.3;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-data: 0.875rem;
+  --text-data--line-height: 1.3;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  --sweep: 520ms;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--color-rule) transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  font-synthesis: none;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.prose-col {
+  /* Jost is narrow: 34rem holds about 70 characters at body size. */
+  max-width: 34rem;
+}
+
+/* Map fills: the ink sweep. Each country carries --d (delay by longitude). */
+.map-shape {
+  transition: fill var(--sweep) var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+
+.map-shape:hover,
+.map-shape[data-active="true"] {
+  stroke: var(--color-ink);
+  stroke-width: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+    animation-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Counted units: one square per country (RatingBar). Classes keep 3,000 squares light in the HTML. */
+.units {
+  /* 169 ranked countries fill 3 even rows of 57 on phones, 2 rows of 85 on wide screens. */
+  display: grid;
+  grid-template-columns: repeat(57, minmax(0, 1fr));
+  gap: 1px;
+}
+@media (min-width: 1100px) {
+  .units {
+    grid-template-columns: repeat(85, minmax(0, 1fr));
+  }
+}
+.u {
+  display: block;
+  aspect-ratio: 1;
+}
+.u-a { background: var(--color-rating-achieved); }
+.u-c { background: var(--color-rating-challenges); }
+.u-s { background: var(--color-rating-significant); }
+.u-m { background: var(--color-rating-major); }
+.u-n { background: var(--color-rating-na); }
+
+/* The goal rail scrolls on phones: fade its right edge so the cut reads as "more". */
+@media (max-width: 899px) {
+  .rail-fade {
+    mask-image: linear-gradient(90deg, black calc(100% - 48px), transparent);
+  }
+}
+
+/* Horizontal scrollers (goal rail on phones) keep a thin themed bar. */
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+/* Native range input in the house style. */
+input[type="range"].year-range {
+  appearance: none;
+  background: transparent;
+  height: 28px;
+  cursor: pointer;
+}
+input[type="range"].year-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--color-ink);
+}
+input[type="range"].year-range::-moz-range-track {
+  height: 2px;
+  background: var(--color-ink);
+}
+input[type="range"].year-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  background: var(--color-primary);
+  border: 2px solid var(--color-paper);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+input[type="range"].year-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: var(--color-primary);
+  border: 2px solid var(--color-paper);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media print {
+  header[data-site],
+  footer[data-site],
+  [data-noprint] {
+    display: none !important;
+  }
+}

@@ -47,6 +47,8 @@ Requires Node 20.9+ and Python 3.10+.
 
 ## Data and license
 
+Code and design: source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE); commercial use needs a licence from the author.
+
 Data: Fuller, G., Iablonovski, G., Lafortune, G. and Sachs, J. D. (2026). The SDG Index and Dashboards. Sustainable Development Report 2026. SDSN / Dublin University Press. DOI 10.82163/225. Licensed **CC BY-NC-ND 4.0**: figures are shown as published, for non-commercial use, with credit.
 
 Country shapes: Natural Earth (public domain). Flags: flag-icons (MIT).
